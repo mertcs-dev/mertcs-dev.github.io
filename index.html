@@ -191,6 +191,9 @@
     .quote blockquote .w { filter: none; transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.8,.2,1);
       text-shadow: 0 0 18px rgba(157,107,255,.75), 0 0 50px rgba(94,224,255,.45), 0 0 90px rgba(125,252,210,.25); }
     .quote.in blockquote .w { animation: none; }
+    /* glass blur over the animated star sky has to be redone every frame; a denser fill looks the same */
+    html .panel { backdrop-filter: none; background: rgba(16, 20, 44, 0.8); }
+    html .btn { backdrop-filter: none; background: rgba(255,255,255,.05); }
   }
 
   .scroll-hint { margin-top: 50px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
@@ -626,6 +629,12 @@
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
+// run a canvas animation only while it is on screen (saves phones a lot of work further down the page)
+function whileVisible(el, loop) {
+  let on = false, queued = false;
+  const tick = t => { queued = false; if (!on) return; loop(t); if (!reduce) { queued = true; requestAnimationFrame(tick); } };
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !queued) { queued = true; requestAnimationFrame(tick); } }).observe(el);
+}
 
 /* ---------- Revolving star trails ---------- */
 (() => {
@@ -1071,9 +1080,8 @@ const DPR = Math.min(window.devicePixelRatio || 1, 2);
     q.forEach((v, i) => thEls[i].textContent = (v * 180 / Math.PI).toFixed(1).padStart(6, ' ') + '°');
     ptsEl.textContent = n;
     stEl.textContent = status;
-    if (!reduce) requestAnimationFrame(draw);
   }
-  draw();
+  whileVisible(c, draw);
 })();
 
 /* ---------- DP vessel: station keeping against wind, waves and current ---------- */
@@ -1125,7 +1133,6 @@ const DPR = Math.min(window.devicePixelRatio || 1, 2);
     env = step(dt);
     const active = true;
     if (active) render();
-    if (!reduce) requestAnimationFrame(draw);
   }
 
   function render() {
@@ -1215,7 +1222,7 @@ const DPR = Math.min(window.devicePixelRatio || 1, 2);
   }
 
   if (reduce) { for (let i = 0; i < 600; i++) step(1 / 60); env = step(1 / 60); render(); }
-  else requestAnimationFrame(t0 => { last = t0; requestAnimationFrame(draw); });
+  else whileVisible(c, draw);
 })();
 
 /* ---------- Photo slideshows in project cards ---------- */
