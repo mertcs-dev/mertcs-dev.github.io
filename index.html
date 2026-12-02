@@ -285,7 +285,9 @@
   .chip.planned { border-style: dashed; color: var(--muted); }
 
   /* Skills */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } }
   .skill-group { padding: 22px; }
   .skill-group h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
   .lang { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; }
@@ -597,10 +599,14 @@
     <div class="skills stagger">
       <div class="skill-group panel"><h3>Programming</h3>
         <div class="tags"><span class="tag">C++</span><span class="tag">C</span><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">PLC (FBD, Ladder)</span></div></div>
+      <div class="skill-group panel"><h3>Robotics &amp; control</h3>
+        <div class="tags"><span class="tag">Control (PID, LQR)</span><span class="tag">State estimation (Kalman)</span><span class="tag">Computer vision</span><span class="tag">Point clouds</span><span class="tag">Motion planning (MoveIt)</span><span class="tag">Machine learning</span></div></div>
       <div class="skill-group panel"><h3>Tools &amp; platforms</h3>
         <div class="tags"><span class="tag">Linux</span><span class="tag">Git/GitHub</span><span class="tag">ROS 2</span><span class="tag">Simulink</span><span class="tag">FreeRTOS</span><span class="tag">Docker</span><span class="tag">VS Code</span><span class="tag">PlatformIO</span><span class="tag">Jupyter</span></div></div>
       <div class="skill-group panel"><h3>Embedded &amp; hardware</h3>
         <div class="tags"><span class="tag">ESP32</span><span class="tag">Raspberry Pi</span><span class="tag">Arduino</span></div></div>
+      <div class="skill-group panel"><h3>Teamwork &amp; communication</h3>
+        <div class="tags"><span class="tag">Teaching &amp; mentoring</span><span class="tag">Cross-disciplinary teamwork</span><span class="tag">Customer service</span><span class="tag">Technical writing</span></div></div>
       <div class="skill-group panel"><h3>Languages</h3>
         <div class="lang"><span>English</span><span class="bar"><i style="--w:95%"></i></span></div>
         <div class="lang"><span>Norwegian</span><span class="bar"><i style="--w:95%"></i></span></div>
@@ -1423,7 +1429,9 @@ document.querySelectorAll('section, #contact').forEach(s => navIO.observe(s));
       'Elektriske kretser 1 og 2', 'Matematikk 1–3', 'Fysikk', 'Statistikk']],
 
     ['#skills h2', 'Ferdigheter'],
-    ['#skills .skill-group h3', ['Programmering', 'Verktøy og plattformer', 'Innebygde systemer og maskinvare', 'Språk']],
+    ['#skills .skill-group h3', ['Programmering', 'Robotikk og regulering', 'Verktøy og plattformer', 'Innebygde systemer og maskinvare', 'Samarbeid og kommunikasjon', 'Språk']],
+    ['#skills .skill-group:nth-child(2) .tag', ['Regulering (PID, LQR)', 'Tilstandsestimering (Kalman)', 'Maskinsyn', 'Punktskyer', 'Bevegelsesplanlegging (MoveIt)', 'Maskinlæring']],
+    ['#skills .skill-group:nth-child(5) .tag', ['Undervisning og veiledning', 'Tverrfaglig samarbeid', 'Kundeservice', 'Teknisk skriving']],
     ['#skills .lang > span:first-child', ['Engelsk', 'Norsk', 'Tyrkisk', 'Spansk']],
 
     ['#contact h2', 'Kontakt'],
